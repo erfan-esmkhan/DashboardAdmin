@@ -14,46 +14,35 @@ import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded';
 import './Sidebar.css';
 
 const groups = [
-  { title: 'OVERVIEW', links: [
+  { title: 'WORKSPACE', links: [
     { label: 'Dashboard', to: '/', icon: SpaceDashboardRoundedIcon },
-    { label: 'Analytics', to: '/', icon: QueryStatsRoundedIcon },
-    { label: 'Sales', to: '/', icon: TrendingUpRoundedIcon }
+    { label: 'Analytics', to: '/analytics', icon: QueryStatsRoundedIcon },
+    { label: 'Sales', to: '/sales', icon: TrendingUpRoundedIcon }
   ]},
   { title: 'MANAGEMENT', links: [
     { label: 'Users', to: '/users', icon: PeopleAltRoundedIcon },
     { label: 'Add new user', to: '/newuser', icon: PersonAddAlt1RoundedIcon },
     { label: 'Products', to: '/products', icon: Inventory2RoundedIcon },
-    { label: 'Transactions', to: '/products', icon: PaymentsRoundedIcon },
-    { label: 'Reports', to: '/', icon: AssessmentRoundedIcon }
+    { label: 'Transactions', to: '/transactions', icon: PaymentsRoundedIcon },
+    { label: 'Reports', to: '/reports', icon: AssessmentRoundedIcon }
   ]},
-  { title: 'COMMUNICATION', links: [
-    { label: 'Messages', to: '/', icon: MailOutlineRoundedIcon, badge: '4' },
-    { label: 'Feedback', to: '/', icon: ForumRoundedIcon }
+  { title: 'ENGAGEMENT', links: [
+    { label: 'Messages', to: '/messages', icon: MailOutlineRoundedIcon, badge: '4' },
+    { label: 'Feedback', to: '/feedback', icon: ForumRoundedIcon }
   ]}
 ];
 
 export default function Sidebar() {
-  return (
-    <aside className="sidebar">
-      <div className="sidebarWrapper">
-        {groups.map(group => <section className="sidebarMenu" key={group.title}>
-          <h3 className="sidebarTitle">{group.title}</h3>
-          <nav className="sidebarList">
-            {group.links.map(({ label, to, icon: Icon, badge }, index) => (
-              <NavLink key={label} to={to} end={to === '/'} className={({ isActive }) => `sidebarListItem ${isActive && index === 0 ? 'active' : ''}`}>
-                <Icon className="sidebarIcon" />
-                <span>{label}</span>
-                {badge && <span className="sidebarBadge">{badge}</span>}
-              </NavLink>
-            ))}
-          </nav>
-        </section>)}
-        <div className="sidebarBottom">
-          <div className="sidebarHelpIcon">?</div>
-          <div><strong>Need some help?</strong><span>Visit our help center</span></div>
-        </div>
-        <div className="sidebarFooter"><SettingsRoundedIcon /><span>Settings</span></div>
-      </div>
-    </aside>
-  );
+  return <aside className="sidebar"><div className="sidebarWrapper">
+    {groups.map(group => <section className="sidebarMenu" key={group.title}>
+      <h3 className="sidebarTitle">{group.title}</h3>
+      <nav className="sidebarList">{group.links.map(({ label, to, icon: Icon, badge }) =>
+        <NavLink key={label} to={to} end={to === '/'} className={({ isActive }) => `sidebarListItem ${isActive ? 'active' : ''}`}>
+          <Icon className="sidebarIcon" /><span>{label}</span>{badge && <span className="sidebarBadge">{badge}</span>}
+        </NavLink>
+      )}</nav>
+    </section>)}
+    <div className="sidebarBottom"><div className="sidebarHelpIcon">?</div><div><strong>Need some help?</strong><span>Visit our help center</span></div></div>
+    <NavLink to="/settings" className={({isActive}) => `sidebarFooter ${isActive ? 'active' : ''}`}><SettingsRoundedIcon /><span>Settings</span></NavLink>
+  </div></aside>;
 }
