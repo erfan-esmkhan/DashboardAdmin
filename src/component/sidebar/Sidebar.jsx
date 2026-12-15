@@ -1,109 +1,59 @@
-import React from "react";
-import LineStyleIcon from "@mui/icons-material/LineStyle";
-import TimelineIcon from "@mui/icons-material/Timeline";
-import TrendingUpIcon from "@mui/icons-material/TrendingUp";
-import PermIdentityIcon from "@mui/icons-material/PermIdentity";
-import StorefrontIcon from "@mui/icons-material/Storefront";
-import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
-import BarChartIcon from "@mui/icons-material/BarChart";
-import MailOutlineIcon from "@mui/icons-material/MailOutline";
-import DynamicFeedIcon from "@mui/icons-material/DynamicFeed";
-import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
-// import MessageOutlinedIcon from "@mui/icons-material/MessageOutlined";
-import WorkOutlineIcon from "@mui/icons-material/WorkOutline";
-import ReportIcon from "@mui/icons-material/WorkOutline";
-import { Link } from "react-router-dom";
-import "./Sidebar.css";
+import React from 'react';
+import { NavLink } from 'react-router-dom';
+import SpaceDashboardRoundedIcon from '@mui/icons-material/SpaceDashboardRounded';
+import QueryStatsRoundedIcon from '@mui/icons-material/QueryStatsRounded';
+import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
+import PeopleAltRoundedIcon from '@mui/icons-material/PeopleAltRounded';
+import PersonAddAlt1RoundedIcon from '@mui/icons-material/PersonAddAlt1Rounded';
+import Inventory2RoundedIcon from '@mui/icons-material/Inventory2Rounded';
+import PaymentsRoundedIcon from '@mui/icons-material/PaymentsRounded';
+import AssessmentRoundedIcon from '@mui/icons-material/AssessmentRounded';
+import MailOutlineRoundedIcon from '@mui/icons-material/MailOutlineRounded';
+import ForumRoundedIcon from '@mui/icons-material/ForumRounded';
+import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded';
+import './Sidebar.css';
+
+const groups = [
+  { title: 'OVERVIEW', links: [
+    { label: 'Dashboard', to: '/', icon: SpaceDashboardRoundedIcon },
+    { label: 'Analytics', to: '/', icon: QueryStatsRoundedIcon },
+    { label: 'Sales', to: '/', icon: TrendingUpRoundedIcon }
+  ]},
+  { title: 'MANAGEMENT', links: [
+    { label: 'Users', to: '/users', icon: PeopleAltRoundedIcon },
+    { label: 'Add new user', to: '/newuser', icon: PersonAddAlt1RoundedIcon },
+    { label: 'Products', to: '/products', icon: Inventory2RoundedIcon },
+    { label: 'Transactions', to: '/products', icon: PaymentsRoundedIcon },
+    { label: 'Reports', to: '/', icon: AssessmentRoundedIcon }
+  ]},
+  { title: 'COMMUNICATION', links: [
+    { label: 'Messages', to: '/', icon: MailOutlineRoundedIcon, badge: '4' },
+    { label: 'Feedback', to: '/', icon: ForumRoundedIcon }
+  ]}
+];
 
 export default function Sidebar() {
   return (
-    <div className="sidebar">
+    <aside className="sidebar">
       <div className="sidebarWrapper">
-        <div className="sidebarMenu">
-          <h3 className="sidebarTitle">Dashboard</h3>
-          <ul className="sidebarList">
-           <Link to='/' className="link">
-           <li className="sidebarListItem active">
-              <LineStyleIcon className="sidebarIcon" />
-              Home
-            </li>
-            </Link>
-            <li className="sidebarListItem">
-              <TimelineIcon className="sidebarIcon" />
-              Analytics
-            </li>
-            <li className="sidebarListItem">
-              <TrendingUpIcon className="sidebarIcon" />
-              Sales
-            </li>
-          </ul>
+        {groups.map(group => <section className="sidebarMenu" key={group.title}>
+          <h3 className="sidebarTitle">{group.title}</h3>
+          <nav className="sidebarList">
+            {group.links.map(({ label, to, icon: Icon, badge }, index) => (
+              <NavLink key={label} to={to} end={to === '/'} className={({ isActive }) => `sidebarListItem ${isActive && index === 0 ? 'active' : ''}`}>
+                <Icon className="sidebarIcon" />
+                <span>{label}</span>
+                {badge && <span className="sidebarBadge">{badge}</span>}
+              </NavLink>
+            ))}
+          </nav>
+        </section>)}
+        <div className="sidebarBottom">
+          <div className="sidebarHelpIcon">?</div>
+          <div><strong>Need some help?</strong><span>Visit our help center</span></div>
         </div>
-        <div className="sidebarMenu">
-          <h3 className="sidebarTitle">Quick Menu</h3>
-          <ul className="sidebarList">
-           <Link to='/users' className="link"> 
-           <li className="sidebarListItem">
-              <PermIdentityIcon className="sidebarIcon" />
-              Users
-            </li>
-            </Link>
-            <Link to='/newuser' className="link">
-            <li className="sidebarListItem">
-              <PermIdentityIcon className="sidebarIcon" />
-              New User
-            </li>
-            </Link>
-            <Link to='/products' className="link">
-            <li className="sidebarListItem">
-              <StorefrontIcon className="sidebarIcon" />
-              Products
-            </li>
-            </Link>
-            <li className="sidebarListItem">
-              <AttachMoneyIcon className="sidebarIcon" />
-              Transactions
-            </li>
-            <li className="sidebarListItem">
-              <BarChartIcon className="sidebarIcon" />
-              Reports
-            </li>
-          </ul>
-        </div>
-        <div className="sidebarMenu">
-          <h3 className="sidebarTitle">Notifications</h3>
-          <ul className="sidebarList">
-            <li className="sidebarListItem">
-              <MailOutlineIcon className="sidebarIcon" />
-              Mail
-            </li>
-            <li className="sidebarListItem">
-              <DynamicFeedIcon className="sidebarIcon" />
-              Feedback
-            </li>
-            <li className="sidebarListItem">
-              <ChatBubbleOutlineIcon className="sidebarIcon" />
-              Messages
-            </li>
-          </ul>
-        </div>
-        <div className="sidebarMenu">
-          <h3 className="sidebarTitle">Staff</h3>
-          <ul className="sidebarList">
-            <li className="sidebarListItem">
-              <WorkOutlineIcon className="sidebarIcon" />
-              Manage
-            </li>
-            <li className="sidebarListItem">
-              <TimelineIcon className="sidebarIcon" />
-              Analytics
-            </li>
-            <li className="sidebarListItem">
-              <ReportIcon className="sidebarIcon" />
-              Reports
-            </li>
-          </ul>
-        </div>
+        <div className="sidebarFooter"><SettingsRoundedIcon /><span>Settings</span></div>
       </div>
-    </div>
+    </aside>
   );
 }

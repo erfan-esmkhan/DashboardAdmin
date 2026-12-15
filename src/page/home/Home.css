@@ -1,8 +1,29 @@
-.home{
-    flex: 4;
-}
-
-.homeWidget{
-    display: flex;
-    margin: 20px;
-}
+.home { width: 100%; min-width: 0; }
+.pageHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 23px; }
+.eyebrow { display: block; color: var(--primary); font-size: 10px; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 7px; }
+.pageHeading h1 { margin: 0; font-size: 28px; letter-spacing: -.8px; color: var(--text); }
+.pageHeading p,.sectionHeading p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+.dateButton { display: flex; align-items: center; gap: 9px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--surface); font-size: 11px; font-weight: 600; }
+.dateButton svg { font-size: 16px; color: var(--muted); }
+.welcomeBanner { min-height: 155px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 25px 30px; margin-bottom: 23px; color: #fff; border-radius: 17px; background: linear-gradient(110deg,#5548d8 0%,#7569ee 58%,#9a8eff 100%); box-shadow: 0 12px 28px #6558e82a; }
+.welcomeBanner:after { content: ''; position: absolute; width: 250px; height: 250px; border: 1px solid #ffffff22; border-radius: 50%; right: 28%; top: -130px; box-shadow: 0 0 0 28px #ffffff0a,0 0 0 58px #ffffff08; }
+.welcomeBanner>div:first-child { position: relative; z-index: 2; }
+.welcomeTag { font-size: 9px; font-weight: 800; letter-spacing: 1.5px; color: #dedbff; }
+.welcomeBanner h2 { margin: 9px 0 6px; font-size: 21px; letter-spacing: -.4px; }
+.welcomeBanner h2 span { color: #ffe18b; }
+.welcomeBanner p { margin: 0; font-size: 11px; color: #e6e3ff; }
+.bannerOrb { position: absolute; width: 130px; height: 130px; border-radius: 50%; right: 34%; top: 14px; display: grid; place-items: center; color: #ffffffa8; font-size: 45px; background: radial-gradient(circle at 35% 30%,#ffffff45,#ffffff08 65%); border: 1px solid #ffffff28; }
+.bannerMetric { position: relative; z-index: 2; min-width: 155px; display: flex; flex-direction: column; gap: 6px; padding: 14px 17px; border-radius: 12px; background: #ffffff19; border: 1px solid #ffffff28; backdrop-filter: blur(10px); }
+.bannerMetric span { font-size: 8px; letter-spacing: 1px; color: #e3e0ff; }
+.bannerMetric strong { font-size: 25px; }
+.bannerMetric small { display: flex; align-items: center; gap: 4px; color: #e3e0ff; font-size: 9px; }
+.bannerMetric small svg { font-size: 13px; }
+.sectionHeading { display: flex; justify-content: space-between; align-items: center; margin: 27px 2px 13px; }
+.sectionHeading h2 { margin: 0; color: var(--text); font-size: 16px; }
+.textButton { display: flex; align-items: center; gap: 5px; border: 0; color: var(--primary); background: transparent; font-size: 11px; font-weight: 700; }
+.textButton svg { font-size: 15px; }
+.activityHeading { margin-top: 30px; }
+.homeWidget { display: flex; gap: 18px; margin: 0; }
+@media(max-width:1050px) { .bannerOrb { right: 28%; } }
+@media(max-width:760px) { .welcomeBanner { padding: 22px; } .bannerOrb { display: none; } .homeWidget { flex-direction: column; } }
+@media(max-width:520px) { .pageHeading { align-items: flex-start; flex-direction: column; } .pageHeading h1 { font-size: 24px; } .welcomeBanner { min-height: 140px; } .bannerMetric { display: none; } .welcomeBanner h2 { font-size: 18px; } }

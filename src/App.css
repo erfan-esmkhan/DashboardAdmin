@@ -1,14 +1,43 @@
-* {
-    font-family: "Source Sans Pro", sans-serif;
-    margin: 0;
-  }
-  .container {
-    display: flex;
-    margin-top: 10px;
-  }
-  
-  .link {
-    text-decoration: none;
-    color: inherit;
-  }
-  
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --page: #f5f7fb;
+  --surface: #ffffff;
+  --surface-soft: #f8faff;
+  --text: #172033;
+  --muted: #8791a5;
+  --line: #e9edf5;
+  --primary: #6558e8;
+  --primary-soft: #f0efff;
+  --shadow: 0 12px 35px rgba(31, 42, 74, .055);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #101321;
+  --surface: #191e30;
+  --surface-soft: #20263a;
+  --text: #edf0fb;
+  --muted: #9ba5bd;
+  --line: #2b334a;
+  --primary: #9388ff;
+  --primary-soft: #302d52;
+  --shadow: 0 12px 35px rgba(0, 0, 0, .18);
+}
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; margin: 0; }
+body { background: var(--page); color: var(--text); transition: background .25s ease, color .25s ease; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+.appShell { min-height: 100vh; background: var(--page); color: var(--text); }
+.appLayout { display: flex; align-items: flex-start; min-height: calc(100vh - 76px); }
+.mainContent { flex: 1; min-width: 0; padding: 30px 34px 44px; }
+.link { color: inherit; text-decoration: none; }
+::selection { background: var(--primary-soft); }
+@media (max-width: 900px) { .mainContent { padding: 24px 20px 36px; } }
+@media (max-width: 600px) { .appLayout { display: block; } .mainContent { padding: 20px 14px 30px; } }

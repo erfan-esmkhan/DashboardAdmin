@@ -1,9 +1,5 @@
-.charts{
-margin: 20px;
-box-shadow: 0 0 15px -10px rgba(0, 0, 0, 0.75);
-padding: 20px;
-}
-
-.charTitle{
-margin-bottom: 20px;
-}
+.charts { width: 100%; margin: 0; padding: 20px 22px 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+.charTitle { margin: 0 0 15px; color: var(--text); font-size: 13px; font-weight: 700; }
+.charts .recharts-cartesian-axis-tick-value { fill: var(--muted); font-size: 10px; }
+.charts .recharts-cartesian-grid line { stroke: var(--line); }
+@media(max-width:600px) { .charts { padding: 16px 12px; } }
