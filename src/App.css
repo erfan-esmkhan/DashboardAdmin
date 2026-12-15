@@ -39,5 +39,24 @@ a { color: inherit; text-decoration: none; }
 .mainContent { flex: 1; min-width: 0; padding: 30px 34px 44px; }
 .link { color: inherit; text-decoration: none; }
 ::selection { background: var(--primary-soft); }
+.MuiDataGrid-root { color: var(--text) !important; border: 1px solid var(--line) !important; border-radius: 14px !important; background: var(--surface) !important; }
+.MuiDataGrid-columnHeaders,.MuiDataGrid-footerContainer { border-color: var(--line) !important; background: var(--surface-soft) !important; color: var(--text) !important; }
+.MuiDataGrid-cell,.MuiDataGrid-row { border-color: var(--line) !important; color: var(--text) !important; }
+.MuiDataGrid-iconButtonContainer,.MuiDataGrid-sortIcon,.MuiTablePagination-root { color: var(--muted) !important; }
+.MuiDataGrid-overlay { background: var(--surface) !important; }
+.widgetSm,.WidgetLg,.productTopRight,.productBottom { min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+.widgetSmTitle,.WidgetLgTitle { color: var(--text); font-size: 14px !important; font-weight: 700 !important; }
+.widgetSmUserName,.WidgetLgName,.WidgetLgAmount,.WidgetLgDate { color: var(--text); font-size: 11px; }
+.widgetSmUserTitle,.WidgetLgTh { color: var(--muted); font-size: 10px; }
+.WidgetLgTable { border-spacing: 0 9px !important; }
+.WidgetLgTh { padding: 0 8px 8px; }
+.WidgetLgTr td { padding: 5px 8px; }
+.widgetSmButton { background: var(--primary-soft) !important; color: var(--primary) !important; }
+.userList { min-width: 0; width: 100%; height: 580px; }
+.newuser,.product { min-width: 0; color: var(--text); }
+.newusercontainer { gap: 20px; }
+.userRight > form,.productTopRight,.productBottom { color: var(--text); }
+.inputForm,.inputFormInDiv,.productFormLeft > input,.productFormLeft > select { color: var(--text); background: var(--surface); border-color: var(--line); border-radius: 7px; padding: 11px 12px; }
+.inputForm:focus,.inputFormInDiv:focus,.productFormLeft > input:focus { border-color: var(--primary); outline: 0; }
 @media (max-width: 900px) { .mainContent { padding: 24px 20px 36px; } }
-@media (max-width: 600px) { .appLayout { display: block; } .mainContent { padding: 20px 14px 30px; } }
+@media (max-width: 600px) { .appLayout { display: block; } .mainContent { padding: 20px 14px 30px; } .userList { height: 520px; } }
