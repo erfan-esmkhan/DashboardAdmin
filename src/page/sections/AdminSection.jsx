@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { transactions } from '../../datas';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
@@ -29,6 +29,7 @@ export default function AdminSection() {
   const [period,setPeriod] = useState('Last 30 days');
   const [expanded,setExpanded] = useState(null);
   const [rowsState,setRowsState] = useState(null);
+  useEffect(() => { setRowsState(null); setExpanded(null); setQuery(''); }, [pathname]);
   const rows = useMemo(() => pathname === '/transactions' ? transactions.map(item => ({id:item.id,name:item.customer,detail:item.date,amount:'$'+item.amount,status:item.status})) : page.rows, [pathname,page.rows]);
   const currentRows = rowsState || rows;
   const filtered = currentRows.filter(row => `${row.name} ${row.detail} ${row.status}`.toLowerCase().includes(query.toLowerCase()));
